@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Digital Clock</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:#222;
+    color:white;
+    padding-top:100px;
+}
+.clock{
+    font-size:50px;
+}
+.date{
+    font-size:25px;
+    margin-top:10px;
+}
+.greeting{
+    font-size:30px;
+    color:gold;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<h1>Digital Clock</h1>
+
+<div class="clock" id="clock"></div>
+<div class="date" id="date"></div>
+<div class="greeting" id="greeting"></div>
+
+<script>
+function updateClock(){
+    let now = new Date();
+
+    let time = now.toLocaleTimeString();
+    let date = now.toDateString();
+
+    let hour = now.getHours();
+    let greet="";
+
+    if(hour<12) greet="Good Morning";
+    else if(hour<18) greet="Good Afternoon";
+    else greet="Good Evening";
+
+    document.getElementById("clock").innerHTML=time;
+    document.getElementById("date").innerHTML=date;
+    document.getElementById("greeting").innerHTML=greet;
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
+</body>
+</html>
